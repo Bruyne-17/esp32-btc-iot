@@ -13,7 +13,8 @@
 5. 服务端回归测试：在 btc_private_mqtt 目录执行 python -m unittest discover -s tests -v。
 
 ## 版本与配置
-提交包从 Git 标签导出，真实凭据、数据库、运行缓存及历史部署副本均未纳入源码归档。设备订阅主题 private/btc/1m/latest。2026-11-23 曾完成电脑端公网订阅验证；ESP32 实物联调需结合现场串口和 OLED 确认。
+提交包包含项目源码和仅保留源码文件的 Git 历史，真实凭据、数据库、运行缓存及历史部署副本均未纳入源码归档。设备订阅主题 private/btc/1m/latest。2026-11-23 曾完成电脑端公网订阅验证；ESP32 实物联调需结合现场串口和 OLED 确认。
 
 ## GitHub 仓库与课程材料
-仓库地址：https://github.com/Bruyne-17/esp32-btc-iot 。初始源码标签为 course-v1.0，课程提交版为 course-v1.2。报告和汇报位于 docs/；Release 附源码 ZIP、完整 Git 记录与课程提交总包。仓库已公开，评阅者可直接浏览和下载。
+
+公开仓库：[Bruyne-17/esp32-btc-iot](https://github.com/Bruyne-17/esp32-btc-iot)。课程源码提交版为 course-v1.3。请下载 [含 .git 的源码包](https://github.com/Bruyne-17/esp32-btc-iot/releases/download/course-v1.3/course-source-with-git.zip)。解压后可执行 git log 查看历史。包内过滤了报告和幻灯片，因此部分提交编号与远端不同。

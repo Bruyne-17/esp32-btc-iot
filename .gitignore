@@ -16,3 +16,5 @@ dashboard/certs/
 **/.env
 **/data/
 *.key
+/docs/*.pdf
+/docs/*.pptx
