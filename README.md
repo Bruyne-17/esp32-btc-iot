@@ -1,4 +1,4 @@
-﻿# ESP32-S3 环境监测与 BTC 分钟行情终端
+# ESP32-S3 环境监测与 BTC 分钟行情终端
 
 ## 工程目录
 - btc_private_mqtt/ 为阿里云 CentOS 服务，含 Kraken 采集、SQLite、预测、内嵌 MQTT Broker、systemd 单元与测试。
@@ -16,4 +16,4 @@
 提交包从 Git 标签导出，真实凭据、数据库、运行缓存及历史部署副本均未纳入源码归档。设备订阅主题 private/btc/1m/latest。2026-11-23 曾完成电脑端公网订阅验证；ESP32 实物联调需结合现场串口和 OLED 确认。
 
 ## GitHub 仓库与课程材料
-仓库地址：https://github.com/Bruyne-17/esp32-btc-iot 。初始源码标签为 course-v1.0，课程提交版为 course-v1.1。报告和汇报位于 docs/；Release 附源码 ZIP、完整 Git 记录与课程提交总包。私有仓库需为评阅者开通读取权限。
+仓库地址：https://github.com/Bruyne-17/esp32-btc-iot 。初始源码标签为 course-v1.0，课程提交版为 course-v1.2。报告和汇报位于 docs/；Release 附源码 ZIP、完整 Git 记录与课程提交总包。仓库已公开，评阅者可直接浏览和下载。
