@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32-S3 环境与 BTC 分钟行情</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #172032; background: #f3f6fa; }
+    body { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+    h1 { font-size: 1.7rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .card { background: white; border-radius: 12px; padding: 22px; margin-bottom: 14px; box-shadow: 0 2px 12px #18305112; }
+    .label { color: #596779; font-size: .9rem; }
+    .value { margin-top: 12px; font-size: 1.7rem; font-weight: 700; }
+    form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    input, button { padding: 10px; font: inherit; border-radius: 7px; }
+    input { border: 1px solid #aab4c1; }
+    button { border: 0; color: white; background: #1764c4; cursor: pointer; }
+    .muted { color: #697789; }
+  </style>
+</head>
+<body>
+  <h1>ESP32-S3 环境与 BTC 分钟行情</h1>
+  <p class="muted">行情来自私有 MQTT 服务。价格是最近已收盘的一分钟 K 线收盘价；预测值仅供技术演示。</p>
+  <div class="grid">
+    <div class="card"><div class="label">当前温度</div><div class="value" id="temperature">--</div></div>
+    <div class="card"><div class="label">当前湿度</div><div class="value" id="humidity">--</div></div>
+    <div class="card"><div class="label">BTC/USD 收盘价</div><div class="value" id="btc">--</div></div>
+    <div class="card"><div class="label">下一分钟 SMA(5)</div><div class="value" id="sma">--</div></div>
+    <div class="card"><div class="label">下一分钟动量(3)</div><div class="value" id="momentum">--</div></div>
+  </div>
+  <p class="muted" id="sensor-status">等待设备数据…</p>
+  <p class="muted" id="market-status">等待私有行情…</p>
+  <div class="card">
+    <h2>目标温度</h2>
+    <p>当前设定：<span id="target">{{ target_temperature if target_temperature is not none else '--' }}</span> °C</p>
+    <form action="/set-temperature" method="post">
+      <label>设定温度<br><input type="number" name="target_temperature" min="-40" max="100" step="0.1" required></label>
+      <button type="submit">发送到设备</button>
+    </form>
+  </div>
+  <script>
+    const show = (id, value) => { document.getElementById(id).textContent = value; };
+    const usd = value => value == null ? '--' : `$${Number(value).toLocaleString('en-US', {maximumFractionDigits: 2})}`;
+    async function refresh() {
+      try {
+        const response = await fetch('/api/state', {cache: 'no-store'});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const sensorStale = data.received_at == null || Date.now() / 1000 - data.received_at > 30;
+        show('temperature', sensorStale || data.temperature == null ? '--' : `${data.temperature} °C`);
+        show('humidity', sensorStale || data.humidity == null ? '--' : `${data.humidity} %`);
+        show('btc', usd(data.btc_usd));
+        show('sma', usd(data.prediction_sma5));
+        show('momentum', usd(data.prediction_momentum3));
+        show('target', data.target_temperature == null ? '--' : data.target_temperature);
+        show('sensor-status', data.received_at == null ? '等待设备数据…' :
+          `设备上报：${new Date(data.received_at * 1000).toLocaleString()}${sensorStale ? '（已过期）' : ''}`);
+        show('market-status', data.btc_status === 'fresh' ?
+          `已收盘 K 线：${data.candle_time}；预测目标：${data.prediction_for}（UTC）` :
+          '私有行情缺失或已过期；不显示旧报价');
+      } catch (error) {
+        show('market-status', `读取仪表盘数据失败：${error.message}`);
+      }
+    }
+    refresh();
+    setInterval(refresh, 10000);
+  </script>
+</body>
+</html>

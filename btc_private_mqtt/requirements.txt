@@ -1,0 +1,6 @@
+# Python >= 3.10. Embedded MQTT broker: no Mosquitto or CA certificates.
+amqtt>=0.12.2,<0.13
+paho-mqtt>=2.1,<3
+argon2-cffi>=23.1,<26
+requests>=2.32,<3
+python-dotenv>=1.0,<2
